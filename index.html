@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b1018">
+  <meta name="description" content="Private, end-to-end encrypted messaging for two people.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icon.svg">
+  <link rel="stylesheet" href="styles.css">
+  <title>Still — Private messaging</title>
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <main class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-mark">s</div><div><strong>still</strong><span>PRIVATE MESSENGER</span></div></div>
+      <div class="sidebar-label">YOUR SPACE</div>
+      <button class="conversation active" id="openConversation">
+        <div class="avatar avatar-sage">A</div>
+        <div class="conversation-copy"><strong>Private conversation</strong><span id="conversationPreview">Your space is ready</span></div>
+        <span class="online-dot" id="presenceDot"></span>
+      </button>
+      <div class="sidebar-bottom">
+        <div class="security-note"><span class="lock-icon">⌑</span><div><strong>Private by design</strong><span>Messages are intended to be encrypted on your device.</span></div></div>
+        <button class="profile-button" id="settingsOpen"><div class="avatar avatar-dark">Y</div><div><strong>Your device</strong><span>Connection & settings</span></div><span class="chevron">↗</span></button>
+      </div>
+    </aside>
+
+    <section class="main-panel">
+      <header class="topbar">
+        <div class="mobile-brand"><div class="brand-mark">s</div><strong>still</strong></div>
+        <div class="topbar-person"><div class="avatar avatar-sage">A</div><div><strong>Private conversation</strong><span><i class="status-dot" id="statusDot"></i><span id="statusText">Not connected</span></span></div></div>
+        <div class="top-actions"><span class="e2ee-pill"><span>⌑</span> END-TO-END ENCRYPTED</span><button class="icon-button" id="settingsTop" aria-label="Connection settings">⚙</button></div>
+      </header>
+
+      <div class="chat-content" id="chatContent">
+        <div class="date-divider"><span>YOUR PRIVATE SPACE</span></div>
+        <div class="welcome-card">
+          <div class="welcome-symbol"><span>⌑</span></div>
+          <p class="eyebrow">A QUIETER KIND OF CONNECTION</p>
+          <h1>Just the two of you.</h1>
+          <p class="welcome-copy">A private place for conversations that stay between their intended participants.</p>
+          <div class="welcome-rule"></div>
+          <div class="welcome-facts"><span>01 <b>Two accounts only</b></span><span>02 <b>Device-side encryption</b></span><span>03 <b>Your own server</b></span></div>
+        </div>
+        <div class="system-message" id="systemMessage"><span class="system-lock">⌑</span><span>Connect to your private server to begin.</span></div>
+        <div class="messages" id="messages" aria-live="polite"></div>
+      </div>
+
+      <footer class="composer-wrap">
+        <div class="composer-notice"><span>⌑</span> Messages will only be enabled after the encryption module is configured.</div>
+        <form class="composer" id="composer">
+          <button class="attach-button" type="button" title="Attachments are not enabled yet" disabled>＋</button>
+          <input id="messageInput" type="text" placeholder="Write a message…" autocomplete="off" disabled aria-label="Message">
+          <button class="send-button" type="submit" disabled aria-label="Send message">↑</button>
+        </form>
+        <div class="composer-foot"><span>PRIVATE BY DESIGN</span><span>YOUR SERVER · YOUR DEVICES</span></div>
+      </footer>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle" hidden>
+    <section class="settings-card">
+      <button class="modal-close" id="settingsClose" aria-label="Close">×</button>
+      <div class="settings-icon">⌑</div>
+      <p class="eyebrow">DEVICE CONFIGURATION</p>
+      <h2 id="settingsTitle">Connect your server</h2>
+      <p class="settings-intro">Point this app to the backend running on your Samsung phone.</p>
+      <form id="connectionForm">
+        <label for="backendUrl">Backend URL</label>
+        <input id="backendUrl" type="url" placeholder="https://your-tunnel.example.com" required autocomplete="url">
+        <label for="apiKey">Your personal access key</label>
+        <input id="apiKey" type="password" placeholder="Paste your user access key" required autocomplete="off">
+        <p class="field-hint">Use a separate, revocable key for this user/device. Never use a server master secret here.</p>
+        <button class="primary-button" type="submit" id="connectButton">Connect securely <span>→</span></button>
+      </form>
+      <div class="connection-result" id="connectionResult" role="status">Connection has not been tested.</div>
+      <div class="settings-bottom"><span class="tiny-lock">⌑</span> Credentials are kept in this browser session. Use HTTPS.</div>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>

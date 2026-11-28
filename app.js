@@ -22,6 +22,9 @@ let manuallyDisconnected = false;
 let knownMessageIds = new Set();
 let fetchingInbox = false;
 const PLAINTEXT_MARKER = "plaintext-v1";
+const DISPLAY_NAMES = { aadhi: "Aadhi", sneha: "Sneha" };
+const displayName = username => DISPLAY_NAMES[String(username || "").toLowerCase()] || String(username || "User");
+const otherUsername = username => username === "aadhi" ? "sneha" : username === "sneha" ? "aadhi" : "";
 
 function showToast(message) {
   toast.textContent = message;
@@ -36,6 +39,17 @@ function openSettings() {
   result.textContent = "Enter your backend URL and device access token.";
   result.className = "connection-result";
   modal.hidden = false;
+}
+
+function updateIdentity(username, recipient) {
+  const ownName = displayName(username), recipientName = displayName(recipient);
+  if ($("ownAvatar")) $("ownAvatar").textContent = ownName[0].toUpperCase();
+  if ($("ownDeviceLabel")) $("ownDeviceLabel").textContent = ownName + " · Your device";
+  if ($("ownUsernameLabel")) $("ownUsernameLabel").textContent = "@" + username + " · Connection & settings";
+  if ($("conversationAvatar")) $("conversationAvatar").textContent = recipientName[0].toUpperCase();
+  if ($("conversationTitle")) $("conversationTitle").textContent = recipientName;
+  if ($("conversationHeading")) $("conversationHeading").textContent = "Conversation with " + recipientName;
+  if ($("identitySummary")) $("identitySummary").textContent = "Signed in as " + ownName + " (@" + username + "). Recipient: " + recipientName + " (@" + recipient + ").";
 }
 
 function setStatus(connected, label) {
@@ -183,7 +197,7 @@ function addMessage(message) {
 
   const meta = document.createElement("small");
   const date = new Date(message.created_at);
-  meta.textContent = `${mine ? "You" : "Other device"} · ${Number.isNaN(date.getTime()) ? "" : date.toLocaleString()}`;
+  meta.textContent = `${mine ? "You · " + displayName(currentUser?.username) : "Message"} · ${Number.isNaN(date.getTime()) ? "" : date.toLocaleString()}`;
   bubble.append(body, meta);
   messagesEl.appendChild(bubble);
   $("chatContent").scrollTop = $("chatContent").scrollHeight;
@@ -251,6 +265,9 @@ $("connectionForm").addEventListener("submit", async e => {
 
   try {
     const user = await connectBackend(base, token);
+    const resolvedRecipient = recipient || otherUsername(user.username);
+    if (!resolvedRecipient) throw new Error('Enter the recipient username in settings.');
+    recipientInput.value = resolvedRecipient;
     disconnectRealtime();
     manuallyDisconnected = false;
     activeBase = base;
@@ -258,7 +275,7 @@ $("connectionForm").addEventListener("submit", async e => {
     currentUser = user;
 
     localStorage.setItem("still_backend_url", base);
-    localStorage.setItem("still_recipient", recipient);
+    localStorage.setItem("still_recipient", resolvedRecipient);
     sessionStorage.setItem("still_access_token", token);
 
     if (inboxTimer) clearInterval(inboxTimer);
@@ -266,20 +283,18 @@ $("connectionForm").addEventListener("submit", async e => {
     knownMessageIds.clear();
     messagesEl.replaceChildren();
 
-    $("systemMessage").textContent =
-      "Connected. Messages are sent as ordinary text over HTTPS and stored readable on your server. They are NOT end-to-end encrypted.";
-    $("composerNoticeText").textContent =
-      "Plaintext mode: your server can read and store every message.";
-
-    messageInput.disabled = !recipient;
-    sendButton.disabled = !recipient;
-    messageInput.placeholder = recipient ? "Write a message…" : "Set recipient username in settings first…";
+    $("systemMessage").textContent = "Connected as " + displayName(user.username) + ". Your conversation with " + displayName(resolvedRecipient) + " is ready.";
+    $("composerNoticeText").textContent = "You are chatting with " + displayName(resolvedRecipient) + " (@" + resolvedRecipient + ").";
+    updateIdentity(user.username, resolvedRecipient);
+    messageInput.disabled = false;
+    sendButton.disabled = false;
+    messageInput.placeholder = "Message " + displayName(resolvedRecipient) + "…";
 
     setStatus(true, "Server connected");
     connectRealtime();
     startInboxSync();
 
-    result.textContent = `Connected as ${user.username}.`;
+    result.textContent = "Signed in as " + displayName(user.username) + " (@" + user.username + "). Recipient: " + displayName(resolvedRecipient) + " (@" + resolvedRecipient + ").";
     result.className = "connection-result good";
     showToast("Server connected");
     setTimeout(() => modal.hidden = true, 900);
@@ -338,14 +353,14 @@ async function restoreSession() {
     currentUser = await connectBackend(base, token);
     activeBase = base;
     activeToken = token;
-    const recipient = localStorage.getItem("still_recipient") || "";
+    const recipient = localStorage.getItem("still_recipient") || otherUsername(currentUser.username);
+    if (recipient) localStorage.setItem("still_recipient", recipient);
     messageInput.disabled = !recipient;
     sendButton.disabled = !recipient;
-    messageInput.placeholder = recipient ? "Write a message…" : "Set recipient username in settings first…";
-    $("systemMessage").textContent =
-      "Connected. Messages are ordinary text over HTTPS and readable by your server; NOT end-to-end encrypted.";
-    $("composerNoticeText").textContent =
-      "Plaintext mode: your server can read and store every message.";
+    messageInput.placeholder = recipient ? "Message " + displayName(recipient) + "…" : "Set recipient username in settings first…";
+    updateIdentity(currentUser.username, recipient);
+    $("systemMessage").textContent = "Connected as " + displayName(currentUser.username) + ". Your conversation with " + displayName(recipient) + " is ready.";
+    $("composerNoticeText").textContent = "You are chatting with " + displayName(recipient) + " (@" + recipient + ").";
     setStatus(true, "Server connected");
     connectRealtime();
     startInboxSync();

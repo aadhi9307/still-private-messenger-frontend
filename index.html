@@ -44,17 +44,40 @@
 </main>
 </div>
 <div class="modal-backdrop" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle" hidden>
-<section class="settings-card"><button class="modal-close" id="settingsClose" aria-label="Close">×</button><div class="settings-icon">♡</div><p class="eyebrow">YOUR LITTLE CORNER</p><h2 id="settingsTitle">Connection & account</h2><p class="settings-intro">Your own server, your two accounts. These details stay filled in on this device.</p>
-<div class="identity-summary" id="identitySummary">Not connected yet.</div>
-<form id="connectionForm">
-<label for="backendUrl">Your server address</label><input id="backendUrl" type="url" placeholder="https://your-server.example.com" required autocomplete="url">
-<label for="apiKey">Your device passkey</label><div class="secret-field"><input id="apiKey" type="password" placeholder="Your personal device passkey" required autocomplete="current-password"><button type="button" id="toggleKey" aria-label="Show passkey">Show</button></div>
-<label for="recipientUsername">The person you're talking to · username</label><input id="recipientUsername" type="text" placeholder="sneha" maxlength="30" autocomplete="username">
-<label class="save-choice"><input type="checkbox" id="rememberKey" checked><span>Remember my passkey on this device</span></label>
-<button class="primary-button" type="submit" id="connectButton">Save & connect <span>→</span></button>
-</form>
-<div class="connection-result" id="connectionResult" role="status">Your connection has not been checked yet.</div>
-<div class="settings-bottom">You can update these details any time. Clearing browser data removes locally saved settings and outgoing-message history.</div>
+<section class="settings-card settings-wide">
+  <button class="modal-close" id="settingsClose" aria-label="Close">×</button>
+  <div class="settings-heading"><div class="settings-icon">♡</div><div><p class="eyebrow">YOUR LITTLE CORNER</p><h2 id="settingsTitle">Settings</h2><p class="settings-intro">Make this space feel like yours.</p></div></div>
+  <nav class="settings-tabs" aria-label="Settings sections"><button class="settings-tab active" data-tab="account">Account</button><button class="settings-tab" data-tab="appearance">Appearance</button><button class="settings-tab" data-tab="privacy">Privacy</button></nav>
+  <section class="settings-section active" data-panel="account">
+    <div class="settings-section-title"><b>Your connection</b><span class="connection-pill" id="settingsConnectionState">Not connected</span></div>
+    <p class="settings-help">Connect your Still server and the two accounts.</p>
+    <form id="connectionForm">
+      <label for="backendUrl">Server address</label><input id="backendUrl" type="url" placeholder="https://your-server.example.com" required autocomplete="url">
+      <label for="apiKey">Your device passkey</label><div class="secret-field"><input id="apiKey" type="password" placeholder="Your personal device passkey" required autocomplete="current-password"><button type="button" id="toggleKey" aria-label="Show passkey">Show</button></div>
+      <label for="recipientUsername">Your person’s username</label><input id="recipientUsername" type="text" placeholder="sneha" maxlength="30" autocomplete="username" required>
+      <label class="save-choice"><input type="checkbox" id="rememberKey" checked><span>Remember my passkey on this device</span></label>
+      <button class="primary-button" type="submit" id="connectButton">Save & connect <span>→</span></button>
+    </form>
+    <div class="connection-result" id="connectionResult" role="status">Your saved details will appear here.</div>
+    <div class="identity-summary" id="identitySummary">Not connected yet.</div>
+    <button class="subtle-button" type="button" id="disconnectButton">Disconnect this device</button>
+  </section>
+  <section class="settings-section" data-panel="appearance" hidden>
+    <div class="settings-section-title"><b>Your atmosphere</b><span class="settings-mini-note">A little softer</span></div>
+    <p class="settings-help">Choose the look of your shared space.</p>
+    <div class="theme-options"><button type="button" class="theme-choice active" data-theme="rose"><span class="theme-swatch rose-swatch"></span><b>Rose & cream</b><small>Warm and romantic</small></button><button type="button" class="theme-choice" data-theme="sage"><span class="theme-swatch sage-swatch"></span><b>Sage & ivory</b><small>Quiet and gentle</small></button><button type="button" class="theme-choice" data-theme="lavender"><span class="theme-swatch lavender-swatch"></span><b>Lavender</b><small>Soft and dreamy</small></button></div>
+    <label class="toggle-row"><span><b>Show the welcome note</b><small>Keep the little reminder above your conversation.</small></span><input type="checkbox" id="welcomeToggle" checked></label>
+    <label class="toggle-row"><span><b>Show couple rituals</b><small>Daily question, mood check-in and memory jar.</small></span><input type="checkbox" id="ritualsToggle" checked></label>
+  </section>
+  <section class="settings-section" data-panel="privacy" hidden>
+    <div class="settings-section-title"><b>Your device & data</b><span class="settings-mini-note">Local controls</span></div>
+    <p class="settings-help">Manage what this browser remembers.</p>
+    <div class="privacy-row"><span><b>Saved passkey</b><small id="passkeyState">Not saved on this device.</small></span><span class="privacy-symbol">⌁</span></div>
+    <div class="privacy-row"><span><b>Couple memories</b><small id="privacyMemoryCount">Saved in this browser.</small></span><button type="button" class="subtle-button" id="exportMemories">Export</button></div>
+    <button class="danger-button" type="button" id="clearLocalData">Clear local app data</button>
+    <p class="settings-footnote">Clearing local data removes saved settings, this browser’s outgoing-message cache, mood and memory-jar entries. It does not delete messages stored on your server.</p>
+  </section>
+  <div class="settings-footer"><span>Still · just us</span><span>Made with ♡</span></div>
 </section></div>
 <div class="memory-modal" id="memoryModal" hidden><div class="memory-dialog"><button class="modal-close" id="memoryClose" aria-label="Close">×</button><span class="settings-icon">♡</span><p class="eyebrow">A MOMENT TO KEEP</p><h2>Save this little memory</h2><textarea id="memoryText" maxlength="500" placeholder="The silly thing you said, that lovely evening…"></textarea><button class="primary-button" id="memorySaveConfirm">Keep this memory ♡</button><div class="memory-list" id="memoryList"></div></div></div>
 <div class="toast" id="toast" role="status"></div>

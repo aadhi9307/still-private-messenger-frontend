@@ -1,19 +1,27 @@
-
 const $ = (id) => document.getElementById(id);
 const modal = $("settingsModal");
 const urlInput = $("backendUrl");
 const keyInput = $("apiKey");
+const recipientInput = $("recipientUsername");
 const result = $("connectionResult");
 const statusText = $("statusText");
 const statusDot = $("statusDot");
 const presenceDot = $("presenceDot");
 const toast = $("toast");
+const messagesEl = $("messages");
+const messageInput = $("messageInput");
+const sendButton = $("composer").querySelector('button[type="submit"]');
 
 let socket = null;
 let reconnectTimer = null;
+let inboxTimer = null;
 let activeBase = null;
 let activeToken = null;
+let currentUser = null;
 let manuallyDisconnected = false;
+let knownMessageIds = new Set();
+let fetchingInbox = false;
+const PLAINTEXT_MARKER = "plaintext-v1";
 
 function showToast(message) {
   toast.textContent = message;
@@ -24,6 +32,7 @@ function showToast(message) {
 function openSettings() {
   urlInput.value = localStorage.getItem("still_backend_url") || "";
   keyInput.value = "";
+  recipientInput.value = localStorage.getItem("still_recipient") || "";
   result.textContent = "Enter your backend URL and device access token.";
   result.className = "connection-result";
   modal.hidden = false;
@@ -38,147 +47,181 @@ function setStatus(connected, label) {
 $("settingsOpen").addEventListener("click", openSettings);
 $("settingsTop").addEventListener("click", openSettings);
 $("settingsClose").addEventListener("click", () => modal.hidden = true);
-
 modal.addEventListener("click", e => {
   if (e.target === modal) modal.hidden = true;
 });
 
 function normalizeBase(raw) {
   const parsed = new URL(raw);
-
-  if (
-    parsed.protocol !== "https:" &&
-    parsed.hostname !== "localhost" &&
-    parsed.hostname !== "127.0.0.1"
-  ) {
+  if (parsed.protocol !== "https:" && parsed.hostname !== "localhost" && parsed.hostname !== "127.0.0.1") {
     throw new Error("Use an HTTPS backend URL for remote access.");
   }
-
   return parsed.origin;
 }
 
-async function connectBackend(base, token) {
-  const response = await fetch(`${base}/health`, {
-    method: "GET",
-    headers: { "Accept": "application/json" },
+async function api(path, options = {}) {
+  if (!activeBase || !activeToken) throw new Error("Connect to your server first.");
+  const headers = {
+    "Authorization": `Bearer ${activeToken}`,
+    "Accept": "application/json",
+    ...(options.body ? { "Content-Type": "application/json" } : {}),
+    ...(options.headers || {})
+  };
+  const response = await fetch(`${activeBase}${path}`, {
+    ...options,
+    headers,
     cache: "no-store"
   });
-
-  if (!response.ok) {
-    throw new Error(`Backend returned HTTP ${response.status}.`);
-  }
-
-  const data = await response.json();
-
-  if (data.success !== true || data.status !== "online") {
-    throw new Error("Backend health check failed.");
-  }
-
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(data.error || `Request failed: HTTP ${response.status}`);
   return data;
 }
 
-async function requestWebSocketTicket(base, token) {
-  const response = await fetch(`${base}/v1/ws-ticket`, {
-    method: "POST",
-    headers: {
-      "Authorization": `Bearer ${token}`,
-      "Accept": "application/json"
-    },
+async function connectBackend(base, token) {
+  const healthResponse = await fetch(`${base}/health`, { cache: "no-store" });
+  if (!healthResponse.ok) throw new Error(`Backend returned HTTP ${healthResponse.status}.`);
+  const health = await healthResponse.json();
+  if (health.success !== true || health.status !== "online") throw new Error("Backend health check failed.");
+
+  const meResponse = await fetch(`${base}/v1/auth/me`, {
+    headers: { Authorization: `Bearer ${token}`, Accept: "application/json" },
     cache: "no-store"
   });
+  const me = await meResponse.json().catch(() => ({}));
+  if (!meResponse.ok) throw new Error(me.error || `Device authentication failed: HTTP ${meResponse.status}`);
+  return me.user;
+}
 
-  if (!response.ok) {
-    throw new Error(`WebSocket ticket request failed: HTTP ${response.status}`);
-  }
-
-  const data = await response.json();
-
-  if (!data.success || !data.ticket) {
-    throw new Error("Invalid WebSocket ticket response.");
-  }
-
+async function requestWebSocketTicket() {
+  const data = await api("/v1/ws-ticket", { method: "POST" });
+  if (!data.success || !data.ticket) throw new Error("Invalid WebSocket ticket response.");
   return data.ticket;
 }
 
-async function connectRealtime(base, token) {
-  if (manuallyDisconnected) return;
-
+async function connectRealtime() {
+  if (manuallyDisconnected || !activeBase || !activeToken) return;
   try {
-    const ticket = await requestWebSocketTicket(base, token);
-
+    const ticket = await requestWebSocketTicket();
     if (manuallyDisconnected) return;
-
-    const protocol = base.startsWith("https:") ? "wss:" : "ws:";
-    const wsUrl = new URL("/ws", base);
-    wsUrl.protocol = protocol;
+    const wsUrl = new URL("/ws", activeBase);
+    wsUrl.protocol = activeBase.startsWith("https:") ? "wss:" : "ws:";
     wsUrl.searchParams.set("ticket", ticket);
-
     socket = new WebSocket(wsUrl.toString());
 
     socket.addEventListener("open", () => {
       setStatus(true, "Realtime connected");
-      showToast("Secure server connection established");
     });
-
     socket.addEventListener("message", event => {
       try {
         const data = JSON.parse(event.data);
-
-        if (data.type === "connected") {
-          console.log("Still WebSocket connected");
-        }
-
-        if (data.type === "message:new") {
-          showToast("New encrypted message available");
-          console.log("New message ID:", data.messageId);
-        }
+        if (data.type === "message:new") fetchInbox();
       } catch {
         console.warn("Invalid WebSocket event received.");
       }
     });
-
     socket.addEventListener("close", () => {
       if (!manuallyDisconnected) {
-        setStatus(false, "Reconnecting...");
+        setStatus(false, "Reconnecting…");
         scheduleReconnect();
       }
     });
-
-    socket.addEventListener("error", () => {
-      setStatus(false, "Realtime connection error");
-    });
-
+    socket.addEventListener("error", () => setStatus(false, "Realtime connection error"));
   } catch (error) {
-    console.error("WebSocket connection:", error.message);
-    setStatus(false, "Realtime unavailable");
+    console.warn("Realtime connection:", error.message);
+    setStatus(false, "Realtime unavailable; checking messages periodically");
     scheduleReconnect();
   }
 }
 
 function scheduleReconnect() {
   if (manuallyDisconnected || reconnectTimer) return;
-
   reconnectTimer = setTimeout(() => {
     reconnectTimer = null;
-
-    if (activeBase && activeToken && !manuallyDisconnected) {
-      connectRealtime(activeBase, activeToken);
-    }
+    if (activeBase && activeToken && !manuallyDisconnected) connectRealtime();
   }, 5000);
 }
 
 function disconnectRealtime() {
   manuallyDisconnected = true;
-
-  if (reconnectTimer) {
-    clearTimeout(reconnectTimer);
-    reconnectTimer = null;
-  }
-
+  if (reconnectTimer) clearTimeout(reconnectTimer);
+  reconnectTimer = null;
   if (socket) {
     socket.close();
     socket = null;
   }
+}
+
+function encodePlaintext(text) {
+  const bytes = new TextEncoder().encode(text);
+  let binary = "";
+  bytes.forEach(byte => binary += String.fromCharCode(byte));
+  return btoa(binary);
+}
+
+function decodePlaintext(value) {
+  const binary = atob(value);
+  const bytes = Uint8Array.from(binary, char => char.charCodeAt(0));
+  return new TextDecoder().decode(bytes);
+}
+
+function addMessage(message) {
+  if (knownMessageIds.has(message.id)) return;
+  knownMessageIds.add(message.id);
+
+  const mine = message.sender_user_id === currentUser?.id;
+  const bubble = document.createElement("div");
+  bubble.className = mine ? "message mine" : "message";
+
+  const body = document.createElement("div");
+  try {
+    body.textContent = message.nonce === PLAINTEXT_MARKER
+      ? decodePlaintext(message.ciphertext)
+      : "[Unsupported message format]";
+  } catch {
+    body.textContent = "[Message could not be decoded]";
+  }
+
+  const meta = document.createElement("small");
+  const date = new Date(message.created_at);
+  meta.textContent = `${mine ? "You" : "Other device"} · ${Number.isNaN(date.getTime()) ? "" : date.toLocaleString()}`;
+  bubble.append(body, meta);
+  messagesEl.appendChild(bubble);
+  $("chatContent").scrollTop = $("chatContent").scrollHeight;
+}
+
+async function fetchInbox() {
+  if (!activeBase || !activeToken || fetchingInbox) return;
+  fetchingInbox = true;
+  try {
+    const data = await api("/v1/messages/inbox");
+    if (!Array.isArray(data.messages)) return;
+    const ordered = [...data.messages].reverse();
+    for (const message of ordered) {
+      addMessage(message);
+      if (message.sender_user_id !== currentUser?.id && !message.read_at) {
+        api(`/v1/messages/${encodeURIComponent(message.id)}/receipt`, {
+          method: "POST",
+          body: JSON.stringify({ status: "read" })
+        }).catch(error => console.warn("Receipt failed:", error.message));
+      }
+    }
+    $("conversationPreview").textContent = data.messages.length
+      ? "Messages synced"
+      : "Connected · no messages yet";
+  } catch (error) {
+    if (error.message.includes("401")) {
+      setStatus(false, "Access key rejected");
+    }
+    console.warn("Inbox sync:", error.message);
+  } finally {
+    fetchingInbox = false;
+  }
+}
+
+function startInboxSync() {
+  if (inboxTimer) clearInterval(inboxTimer);
+  fetchInbox();
+  inboxTimer = setInterval(fetchInbox, 4000);
 }
 
 $("connectionForm").addEventListener("submit", async e => {
@@ -186,12 +229,13 @@ $("connectionForm").addEventListener("submit", async e => {
 
   let base;
   const token = keyInput.value.trim();
+  const recipient = recipientInput.value.trim();
 
   try {
     base = normalizeBase(urlInput.value.trim());
-
-    if (!token) {
-      throw new Error("Enter your device access token.");
+    if (!token) throw new Error("Enter your device access token.");
+    if (recipient && !/^[a-zA-Z0-9_]{3,30}$/.test(recipient)) {
+      throw new Error("Recipient username must be 3–30 letters, numbers or underscores.");
     }
   } catch (error) {
     result.textContent = error.message;
@@ -202,36 +246,43 @@ $("connectionForm").addEventListener("submit", async e => {
   const button = $("connectButton");
   button.disabled = true;
   button.textContent = "Checking connection…";
-
-  result.textContent = "Contacting your server securely…";
+  result.textContent = "Contacting your server…";
   result.className = "connection-result";
 
   try {
-    await connectBackend(base, token);
-
+    const user = await connectBackend(base, token);
     disconnectRealtime();
     manuallyDisconnected = false;
-
     activeBase = base;
     activeToken = token;
+    currentUser = user;
 
     localStorage.setItem("still_backend_url", base);
+    localStorage.setItem("still_recipient", recipient);
     sessionStorage.setItem("still_access_token", token);
 
-    result.textContent = "Backend connected. Establishing realtime connection…";
-    result.className = "connection-result good";
+    if (inboxTimer) clearInterval(inboxTimer);
+    inboxTimer = null;
+    knownMessageIds.clear();
+    messagesEl.replaceChildren();
+
+    $("systemMessage").textContent =
+      "Connected. Messages are sent as ordinary text over HTTPS and stored readable on your server. They are NOT end-to-end encrypted.";
+    $("composerNoticeText").textContent =
+      "Plaintext mode: your server can read and store every message.";
+
+    messageInput.disabled = !recipient;
+    sendButton.disabled = !recipient;
+    messageInput.placeholder = recipient ? "Write a message…" : "Set recipient username in settings first…";
 
     setStatus(true, "Server connected");
+    connectRealtime();
+    startInboxSync();
 
-    $("systemMessage").innerHTML =
-      '<span class="system-lock">⌑</span><span>Backend connected. End-to-end encryption is not yet configured.</span>';
-
-    connectRealtime(base, token);
-
-    showToast("Backend connection verified");
-
-    setTimeout(() => modal.hidden = true, 1100);
-
+    result.textContent = `Connected as ${user.username}.`;
+    result.className = "connection-result good";
+    showToast("Server connected");
+    setTimeout(() => modal.hidden = true, 900);
   } catch (error) {
     result.textContent = error.message;
     result.className = "connection-result bad";
@@ -242,19 +293,69 @@ $("connectionForm").addEventListener("submit", async e => {
   }
 });
 
-// Plaintext messaging remains disabled until Signal Protocol E2EE
-// is implemented and verified on the client.
-$("composer").addEventListener("submit", e => {
+$("composer").addEventListener("submit", async e => {
   e.preventDefault();
-  showToast("Messaging will be enabled after E2EE integration.");
+  const text = messageInput.value.trim();
+  const recipient = localStorage.getItem("still_recipient") || "";
+  if (!text || !recipient || !activeBase || !activeToken) return;
+  if (text.length > 4000) {
+    showToast("Messages are limited to 4,000 characters.");
+    return;
+  }
+
+  sendButton.disabled = true;
+  try {
+    // Plaintext mode is intentionally explicit. Base64 is transport encoding,
+    // not encryption. The server can decode and read this content.
+    const lookup = await api(`/v1/users/${encodeURIComponent(recipient)}/devices`);
+    if (!lookup.devices?.length) throw new Error("Recipient has no registered device.");
+    await api("/v1/messages", {
+      method: "POST",
+      body: JSON.stringify({
+        recipient,
+        ciphertext: encodePlaintext(text),
+        nonce: PLAINTEXT_MARKER
+      })
+    });
+    messageInput.value = "";
+    await fetchInbox();
+  } catch (error) {
+    showToast(error.message || "Message could not be sent.");
+  } finally {
+    sendButton.disabled = false;
+    messageInput.focus();
+  }
 });
 
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./sw.js").catch(() => {});
-  });
+async function restoreSession() {
+  const base = localStorage.getItem("still_backend_url");
+  const token = sessionStorage.getItem("still_access_token");
+  if (!base || !token) {
+    setStatus(false, "Not connected");
+    return;
+  }
+  try {
+    currentUser = await connectBackend(base, token);
+    activeBase = base;
+    activeToken = token;
+    const recipient = localStorage.getItem("still_recipient") || "";
+    messageInput.disabled = !recipient;
+    sendButton.disabled = !recipient;
+    messageInput.placeholder = recipient ? "Write a message…" : "Set recipient username in settings first…";
+    $("systemMessage").textContent =
+      "Connected. Messages are ordinary text over HTTPS and readable by your server; NOT end-to-end encrypted.";
+    $("composerNoticeText").textContent =
+      "Plaintext mode: your server can read and store every message.";
+    setStatus(true, "Server connected");
+    connectRealtime();
+    startInboxSync();
+  } catch {
+    setStatus(false, "Reconnect in settings");
+  }
 }
 
-if (!sessionStorage.getItem("still_access_token")) {
-  setStatus(false, "Not connected");
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
 }
+
+restoreSession();

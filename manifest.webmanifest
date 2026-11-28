@@ -1,13 +1,13 @@
 {
   "id": "./",
-  "name": "Still — Private Messenger",
+  "name": "Still — Your Space",
   "short_name": "Still",
-  "description": "A private two-person messaging space.",
+  "description": "A calm planner for everyday life.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#fff8f5",
+  "background_color": "#f7f5f0",
   "theme_color": "#fff8f5",
   "icons": [
     {"src":"assets/icon-192.png","sizes":"192x192","type":"image/png","purpose":"any"},

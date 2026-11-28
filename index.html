@@ -1,89 +1,53 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#0b1018">
-  <meta name="description" content="Private two-person messaging hosted on your own device.">
-  <link rel="manifest" href="manifest.webmanifest">
-  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="assets/icon.svg">
-  <link rel="stylesheet" href="styles.css">
-  <title>Still — Private messaging</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fff8f5"><meta name="description" content="Still — a little place for the two of you.">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="assets/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="assets/icon.svg"><link rel="stylesheet" href="styles.css">
+<title>Still — just us</title>
 </head>
 <body>
-  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
-  <main class="app-shell">
-    <aside class="sidebar">
-      <div class="brand"><div class="brand-mark">s</div><div><strong>still</strong><span>PRIVATE MESSENGER</span></div></div>
-      <div class="sidebar-label">YOUR SPACE</div>
-      <button class="conversation active" id="openConversation">
-        <div class="avatar avatar-sage" id="sidebarRecipientAvatar">S</div>
-        <div class="conversation-copy"><strong id="conversationTitle">Sneha</strong><span id="conversationPreview">Your private conversation</span></div>
-        <span class="online-dot" id="presenceDot"></span>
-      </button>
-      <div class="sidebar-bottom">
-        <div class="security-note"><span class="lock-icon">⌑</span><div><strong>Your private space</strong><span>Connected to your own messaging server.</span></div></div>
-        <button class="profile-button" id="settingsOpen"><div class="avatar avatar-dark" id="ownAvatar">A</div><div><strong id="ownDeviceLabel">Aadhi · Your device</strong><span id="ownUsernameLabel">@aadhi · Connection & settings</span></div><span class="chevron">↗</span></button>
-      </div>
-    </aside>
-
-    <section class="main-panel">
-      <header class="topbar">
-        <div class="mobile-brand"><div class="brand-mark">s</div><strong>still</strong></div>
-        <div class="topbar-person"><div class="avatar avatar-sage" id="conversationAvatar">S</div><div><strong id="conversationHeading">Conversation with Sneha</strong><span><i class="status-dot" id="statusDot"></i><span id="statusText">Not connected</span></span></div></div>
-        <div class="top-actions"><span class="e2ee-pill">PRIVATE SERVER</span><button class="icon-button" id="settingsTop" aria-label="Connection settings">⚙</button></div>
-      </header>
-
-      <div class="chat-content" id="chatContent">
-        <div class="date-divider"><span>YOUR PRIVATE SPACE</span></div>
-        <div class="welcome-card">
-          <div class="welcome-symbol"><span>⌑</span></div>
-          <p class="eyebrow">A QUIETER KIND OF CONNECTION</p>
-          <h1>Just the two of you.</h1>
-          <p class="welcome-copy">A private place for conversations that stay between their intended participants.</p>
-          <div class="welcome-rule"></div>
-          <div class="welcome-facts"><span>01 <b>Two accounts only</b></span><span>02 <b>HTTPS transport</b></span><span>03 <b>Your own server</b></span></div>
-        </div>
-        <div class="system-message" id="systemMessage"><span class="system-lock">⌑</span><span>Your conversation will appear here.</span></div>
-        <div class="messages" id="messages" aria-live="polite"></div>
-      </div>
-
-      <footer class="composer-wrap">
-        <div class="composer-notice"><span id="composerNoticeText">Your private conversation</span></div>
-        <form class="composer" id="composer">
-          <button class="attach-button" type="button" title="Attachments are not enabled yet" disabled>＋</button>
-          <input id="messageInput" type="text" placeholder="Set recipient username in settings first…" autocomplete="off" disabled aria-label="Message">
-          <button class="send-button" type="submit" disabled aria-label="Send message">↑</button>
-        </form>
-        <div class="composer-foot"><span>PRIVATE BY DESIGN</span><span>YOUR SERVER · YOUR DEVICES</span></div>
-      </footer>
-    </section>
-  </main>
-
-  <div class="modal-backdrop" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle" hidden>
-    <section class="settings-card">
-      <button class="modal-close" id="settingsClose" aria-label="Close">×</button>
-      <div class="settings-icon">⌑</div>
-      <p class="eyebrow">DEVICE CONFIGURATION</p>
-      <h2 id="settingsTitle">Connect your server</h2>
-      <p class="settings-intro">Connect this device to your Still messaging server.</p>
-      <div class="identity-summary" id="identitySummary">Sign in with your personal device key to identify this account.</div>
-      <form id="connectionForm">
-        <label for="backendUrl">Backend URL</label>
-        <input id="backendUrl" type="url" placeholder="https://your-tunnel.example.com" required autocomplete="url">
-        <label for="apiKey">Your personal access key</label>
-        <input id="apiKey" type="password" placeholder="Paste your user access key" required autocomplete="off">
-        <label for="recipientUsername">Recipient username</label>
-<input id="recipientUsername" type="text" placeholder="sneha" maxlength="30" autocomplete="off">
-<p class="field-hint">Aadhi (<strong>@aadhi</strong>) ↔ Sneha (<strong>@sneha</strong>). Enter the other person’s username. Use your personal device key.</p>
-        <button class="primary-button" type="submit" id="connectButton">Connect securely <span>→</span></button>
-      </form>
-      <div class="connection-result" id="connectionResult" role="status">Connection has not been tested.</div>
-      <div class="settings-bottom"><span class="tiny-lock">⌑</span> Credentials are kept in this browser session. Use HTTPS.</div>
-    </section>
-  </div>
-  <div class="toast" id="toast" role="status"></div>
-  <script src="app.js"></script>
-</body>
-</html>
+<div class="app-shell">
+<aside class="sidebar">
+  <a class="brand" href="./"><span class="brand-mark">s</span><span><strong>still</strong><small>A LITTLE PLACE FOR US</small></span></a>
+  <div class="side-label">YOUR PEOPLE</div>
+  <button class="person-card active" id="openConversation"><span class="avatar partner-avatar" id="sidebarAvatar">S</span><span class="person-copy"><b id="sidebarName">Sneha</b><small id="sidebarHandle">@sneha · your person</small></span><i class="presence" id="presenceDot"></i></button>
+  <div class="side-memory"><span class="memory-icon">♡</span><b>A space for two</b><p>Little moments, long talks, and everything in between.</p></div>
+  <div class="sidebar-bottom"><button class="profile-button" id="settingsOpen"><span class="avatar self-avatar" id="selfAvatar">A</span><span><b id="selfName">Aadhi</b><small id="selfHandle">@aadhi · Your account</small></span><span class="settings-glyph">⚙</span></button></div>
+</aside>
+<main class="main-panel">
+<header class="topbar">
+  <div class="mobile-brand"><span class="brand-mark">s</span><b>still</b></div>
+  <div class="top-person"><span class="avatar partner-avatar" id="headerAvatar">S</span><span><b id="headerName">Sneha</b><small><i class="status-dot" id="statusDot"></i><span id="statusText">Not connected</span></small></span></div>
+  <div class="top-actions"><span class="together-pill">♡ JUST US</span><button class="icon-button" id="settingsTop" aria-label="Settings">⚙</button></div>
+</header>
+<section class="chat-content" id="chatContent">
+  <div class="day-heading"><span class="day-line"></span><span id="todayLabel">A LITTLE SPACE FOR US</span><span class="day-line"></span></div>
+  <section class="love-card" id="loveCard"><div class="love-sparkle">✳</div><p class="eyebrow">A LITTLE REMINDER</p><h1>In a world full of noise,<br><em>you are my favourite.</em></h1><p>One conversation. Two people. A thousand little moments.</p><button id="loveNoteButton" class="text-button" type="button">Send a little heart <span>♡</span></button></section>
+  <div class="timeline-label" id="timelineLabel">YOUR CONVERSATION</div>
+  <div class="messages" id="messages" aria-live="polite"></div>
+  <div class="empty-state" id="emptyState"><span>♡</span><b>Your story starts here.</b><p>Send the first message. It doesn't have to be anything special.</p></div>
+</section>
+<footer class="composer-wrap">
+  <div class="composer-hint" id="composerHint">A message for Sneha</div>
+  <form class="composer" id="composer"><input id="messageInput" type="text" maxlength="4000" placeholder="Write something lovely…" autocomplete="off" disabled aria-label="Message"><button class="send-button" type="submit" disabled aria-label="Send message">↑</button></form>
+  <div class="composer-foot"><span>MADE FOR THE TWO OF YOU</span><span>♡</span></div>
+</footer>
+</main>
+</div>
+<div class="modal-backdrop" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle" hidden>
+<section class="settings-card"><button class="modal-close" id="settingsClose" aria-label="Close">×</button><div class="settings-icon">♡</div><p class="eyebrow">YOUR LITTLE CORNER</p><h2 id="settingsTitle">Connection & account</h2><p class="settings-intro">Your own server, your two accounts. These details stay filled in on this device.</p>
+<div class="identity-summary" id="identitySummary">Not connected yet.</div>
+<form id="connectionForm">
+<label for="backendUrl">Your server address</label><input id="backendUrl" type="url" placeholder="https://your-server.example.com" required autocomplete="url">
+<label for="apiKey">Your device passkey</label><div class="secret-field"><input id="apiKey" type="password" placeholder="Your personal device passkey" required autocomplete="current-password"><button type="button" id="toggleKey" aria-label="Show passkey">Show</button></div>
+<label for="recipientUsername">The person you're talking to · username</label><input id="recipientUsername" type="text" placeholder="sneha" maxlength="30" autocomplete="username">
+<label class="save-choice"><input type="checkbox" id="rememberKey" checked><span>Remember my passkey on this device</span></label>
+<button class="primary-button" type="submit" id="connectButton">Save & connect <span>→</span></button>
+</form>
+<div class="connection-result" id="connectionResult" role="status">Your connection has not been checked yet.</div>
+<div class="settings-bottom">You can update these details any time. Clearing browser data removes locally saved settings and outgoing-message history.</div>
+</section></div>
+<div class="toast" id="toast" role="status"></div>
+<script src="app.js"></script>
+</body></html>

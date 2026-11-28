@@ -1,85 +1,22 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#fff8f5"><meta name="description" content="Still — a little place for the two of you.">
-<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="assets/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="assets/icon.svg"><link rel="stylesheet" href="styles.css">
-<title>Still — just us</title>
-</head>
-<body>
-<div class="app-shell">
-<aside class="sidebar">
-  <a class="brand" href="./"><span class="brand-mark">s</span><span><strong>still</strong><small>A LITTLE PLACE FOR US</small></span></a>
-  <div class="side-label">YOUR PEOPLE</div>
-  <button class="person-card active" id="openConversation"><span class="avatar partner-avatar" id="sidebarAvatar">S</span><span class="person-copy"><b id="sidebarName">Sneha</b><small id="sidebarHandle">@sneha · your person</small></span><i class="presence" id="presenceDot"></i></button>
-  <div class="side-memory"><span class="memory-icon">♡</span><b>A space for two</b><p>Little moments, long talks, and everything in between.</p></div>
-  <div class="sidebar-bottom"><button class="profile-button" id="settingsOpen"><span class="avatar self-avatar" id="selfAvatar">A</span><span><b id="selfName">Aadhi</b><small id="selfHandle">@aadhi · Your account</small></span><span class="settings-glyph">⚙</span></button></div>
-</aside>
-<main class="main-panel">
-<header class="topbar">
-  <div class="mobile-brand"><span class="brand-mark">s</span><b>still</b></div>
-  <div class="top-person"><span class="avatar partner-avatar" id="headerAvatar">S</span><span><b id="headerName">Sneha</b><small><i class="status-dot" id="statusDot"></i><span id="statusText">Not connected</span></small></span></div>
-  <div class="top-actions"><span class="together-pill">♡ JUST US</span><button class="icon-button" id="settingsTop" aria-label="Settings">⚙</button></div>
-</header>
-<section class="chat-content" id="chatContent">
-  <div class="day-heading"><span class="day-line"></span><span id="todayLabel">A LITTLE SPACE FOR US</span><span class="day-line"></span></div>
-  <section class="love-card" id="loveCard"><div class="love-sparkle">✳</div><p class="eyebrow">A LITTLE REMINDER</p><h1>In a world full of noise,<br><em>you are my favourite.</em></h1><p>One conversation. Two people. A thousand little moments.</p><button id="loveNoteButton" class="text-button" type="button">Send a little heart <span>♡</span></button></section>
-  <section class="couple-corner" aria-label="Little couple features">
-  <div class="corner-heading"><span>YOUR LITTLE RITUALS</span><span>♡</span></div>
-  <div class="ritual-grid">
-    <article class="ritual-card question-card"><div class="ritual-top"><span class="ritual-icon">✦</span><span class="ritual-tag">TODAY'S QUESTION</span></div><p id="dailyQuestion">What is one tiny moment with me that made you smile?</p><button type="button" class="ritual-action" id="newQuestion">Another question ↗</button></article>
-    <article class="ritual-card mood-card"><div class="ritual-top"><span class="ritual-icon">☁</span><span class="ritual-tag">HOW'S YOUR HEART?</span></div><p class="mood-title">Send your mood</p><div class="mood-options" id="moodOptions"><button type="button" data-mood="Soft">☁</button><button type="button" data-mood="Happy">☀</button><button type="button" data-mood="Miss you">♡</button><button type="button" data-mood="Tired">☾</button></div><small id="moodStatus">A tiny check-in, just between you two.</small></article>
-    <article class="ritual-card memory-card"><div class="ritual-top"><span class="ritual-icon">♡</span><span class="ritual-tag">MEMORY JAR</span></div><p>Keep a little moment.</p><button type="button" class="ritual-action" id="saveMemory">＋ Save a memory</button><small id="memoryCount">Your moments, kept close.</small></article>
-  </div>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f7f4ef"><meta name="description" content="Still — your day, gently organised."><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="assets/icon.svg"><link rel="stylesheet" href="styles.css"><title>Still — Your Space</title></head>
+<body><div class="planner-app">
+<aside class="planner-sidebar"><a class="planner-brand"><span class="brand-mark">s</span><span><b>still</b><small>YOUR SPACE</small></span></a>
+<div class="profile-mini"><span class="profile-avatar">A</span><span><b id="plannerUser">Your day</b><small>A little more organised</small></span></div>
+<div class="nav-caption">WORKSPACE</div><nav class="planner-nav"><button class="nav-item active" data-view="today"><span>◷</span> Today <small id="todayCount">0</small></button><button class="nav-item" data-view="upcoming"><span>▦</span> Upcoming</button><button class="nav-item" data-view="calendar"><span>▦</span> Calendar</button><button class="nav-item" data-view="notes"><span>▤</span> Notes</button></nav>
+<div class="nav-caption list-caption">YOUR LISTS</div><button class="nav-item" data-view="important"><span>♡</span> Important</button><button class="nav-item" data-view="completed"><span>✓</span> Completed</button>
+<div class="sidebar-bottom"><button class="nav-item" id="themeToggle"><span id="themeIcon">☾</span> Switch appearance</button><button class="nav-item" id="settingsOpen"><span>⚙</span> Settings</button><div class="sidebar-foot">A calmer place for everyday things.</div></div></aside>
+<main class="planner-main"><header class="planner-topbar"><div><div class="date-kicker" id="dateKicker">YOUR DAY</div><h1 id="viewTitle">Today</h1></div><div class="topbar-right"><span class="day-chip" id="dateChip"></span><button class="quiet-lock" id="privateEntry" aria-label="Open private space" title="Open private space">✿</button><button class="mobile-menu" id="mobileTheme" aria-label="Switch theme">◐</button></div></header>
+<section class="planner-content" id="plannerContent">
+<div class="greeting-card"><div><div class="date-kicker">A FRESH PAGE</div><h2>Make room for what matters.</h2><p>A little plan can make the day feel lighter.</p></div><div class="greeting-art">✳</div></div>
+<div class="planner-toolbar"><div><h3 id="sectionTitle">Your tasks</h3><p id="sectionSubtitle">A gentle plan for today.</p></div><button class="add-task-button" id="addTask">＋ Add a task</button></div>
+<div class="task-composer" id="taskComposer" hidden><input id="taskTitle" maxlength="140" placeholder="What needs doing?" aria-label="Task title"><input id="taskDate" type="date" aria-label="Due date"><button id="saveTask">Add</button><button class="cancel-task" id="cancelTask">×</button></div>
+<div class="task-list" id="taskList"></div><div class="planner-empty" id="plannerEmpty"><span>✧</span><b>Nothing pressing here.</b><p>Enjoy the breathing room or add something to your list.</p></div>
+<div class="notes-panel" id="notesPanel" hidden><textarea id="quickNote" placeholder="A thought to keep…"></textarea><small>Notes are saved on this device.</small></div>
+<div class="calendar-panel" id="calendarPanel" hidden><div class="calendar-head"><button id="prevMonth">‹</button><b id="monthTitle"></b><button id="nextMonth">›</button></div><div class="calendar-grid" id="calendarGrid"></div></div>
 </section>
-<div class="timeline-label" id="timelineLabel">YOUR CONVERSATION</div>
-  <div class="messages" id="messages" aria-live="polite"></div>
-  <div class="empty-state" id="emptyState"><span>♡</span><b>Your story starts here.</b><p>Send the first message. It doesn't have to be anything special.</p></div>
-</section>
-<footer class="composer-wrap">
-  <div class="composer-hint" id="composerHint">A message for Sneha</div>
-  <form class="composer" id="composer"><input id="messageInput" type="text" maxlength="4000" placeholder="Write something lovely…" autocomplete="off" disabled aria-label="Message"><button class="send-button" type="submit" disabled aria-label="Send message">↑</button></form>
-  <div class="composer-foot"><span>MADE FOR THE TWO OF YOU</span><span>♡</span></div>
-</footer>
-</main>
-</div>
-<div class="modal-backdrop" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle" hidden>
-<section class="settings-card settings-wide">
-  <button class="modal-close" id="settingsClose" aria-label="Close">×</button>
-  <div class="settings-heading"><div class="settings-icon">♡</div><div><p class="eyebrow">YOUR LITTLE CORNER</p><h2 id="settingsTitle">Settings</h2><p class="settings-intro">Make this space feel like yours.</p></div></div>
-  <nav class="settings-tabs" aria-label="Settings sections"><button class="settings-tab active" data-tab="account">Account</button><button class="settings-tab" data-tab="appearance">Appearance</button><button class="settings-tab" data-tab="privacy">Privacy</button></nav>
-  <section class="settings-section active" data-panel="account">
-    <div class="settings-section-title"><b>Your connection</b><span class="connection-pill" id="settingsConnectionState">Not connected</span></div>
-    <p class="settings-help">Connect your Still server and the two accounts.</p>
-    <form id="connectionForm">
-      <label for="backendUrl">Server address</label><input id="backendUrl" type="url" placeholder="https://your-server.example.com" required autocomplete="url">
-      <label for="apiKey">Your device passkey</label><div class="secret-field"><input id="apiKey" type="password" placeholder="Your personal device passkey" required autocomplete="current-password"><button type="button" id="toggleKey" aria-label="Show passkey">Show</button></div>
-      <label for="recipientUsername">Your person’s username</label><input id="recipientUsername" type="text" placeholder="sneha" maxlength="30" autocomplete="username" required>
-      <label class="save-choice"><input type="checkbox" id="rememberKey" checked><span>Remember my passkey on this device</span></label>
-      <button class="primary-button" type="submit" id="connectButton">Save & connect <span>→</span></button>
-    </form>
-    <div class="connection-result" id="connectionResult" role="status">Your saved details will appear here.</div>
-    <div class="identity-summary" id="identitySummary">Not connected yet.</div>
-    <button class="subtle-button" type="button" id="disconnectButton">Disconnect this device</button>
-  </section>
-  <section class="settings-section" data-panel="appearance" hidden>
-    <div class="settings-section-title"><b>Your atmosphere</b><span class="settings-mini-note">A little softer</span></div>
-    <p class="settings-help">Choose the look of your shared space.</p>
-    <div class="theme-options"><button type="button" class="theme-choice active" data-theme="rose"><span class="theme-swatch rose-swatch"></span><b>Rose & cream</b><small>Warm and romantic</small></button><button type="button" class="theme-choice" data-theme="sage"><span class="theme-swatch sage-swatch"></span><b>Sage & ivory</b><small>Quiet and gentle</small></button><button type="button" class="theme-choice" data-theme="lavender"><span class="theme-swatch lavender-swatch"></span><b>Lavender</b><small>Soft and dreamy</small></button></div>
-    <label class="toggle-row"><span><b>Show the welcome note</b><small>Keep the little reminder above your conversation.</small></span><input type="checkbox" id="welcomeToggle" checked></label>
-    <label class="toggle-row"><span><b>Show couple rituals</b><small>Daily question, mood check-in and memory jar.</small></span><input type="checkbox" id="ritualsToggle" checked></label>
-  </section>
-  <section class="settings-section" data-panel="privacy" hidden>
-    <div class="settings-section-title"><b>Your device & data</b><span class="settings-mini-note">Local controls</span></div>
-    <p class="settings-help">Manage what this browser remembers.</p>
-    <div class="privacy-row"><span><b>Saved passkey</b><small id="passkeyState">Not saved on this device.</small></span><span class="privacy-symbol">⌁</span></div>
-    <div class="privacy-row"><span><b>Couple memories</b><small id="privacyMemoryCount">Saved in this browser.</small></span><button type="button" class="subtle-button" id="exportMemories">Export</button></div>
-    <button class="danger-button" type="button" id="clearLocalData">Clear local app data</button>
-    <p class="settings-footnote">Clearing local data removes saved settings, this browser’s outgoing-message cache, mood and memory-jar entries. It does not delete messages stored on your server.</p>
-  </section>
-  <div class="settings-footer"><span>Still · just us</span><span>Made with ♡</span></div>
-</section></div>
-<div class="memory-modal" id="memoryModal" hidden><div class="memory-dialog"><button class="modal-close" id="memoryClose" aria-label="Close">×</button><span class="settings-icon">♡</span><p class="eyebrow">A MOMENT TO KEEP</p><h2>Save this little memory</h2><textarea id="memoryText" maxlength="500" placeholder="The silly thing you said, that lovely evening…"></textarea><button class="primary-button" id="memorySaveConfirm">Keep this memory ♡</button><div class="memory-list" id="memoryList"></div></div></div>
-<div class="toast" id="toast" role="status"></div>
-<script src="app.js"></script>
-</body></html>
+<footer class="planner-footer"><span>ONE THING AT A TIME</span><span id="taskProgress">0 completed today</span></footer></main></div>
+<div class="private-overlay" id="pinOverlay" hidden><section class="pin-card"><button class="close-overlay" id="pinClose">×</button><div class="pin-flower">✿</div><div class="date-kicker">A PRIVATE CORNER</div><h2 id="pinHeading">A little space, just for you.</h2><p id="pinHelp">Enter your private PIN to continue.</p><input id="pinInput" type="password" inputmode="numeric" maxlength="8" placeholder="••••" autocomplete="off"><button class="pin-submit" id="pinSubmit">Continue</button><button class="pin-back" id="pinSetup" hidden>Set a private PIN</button><small id="pinError"></small></section></div>
+<div class="private-workspace" id="privateWorkspace" hidden><aside class="private-sidebar"><div class="private-brand"><span class="brand-mark">s</span><span><b>still</b><small>PRIVATE SPACE</small></span></div><div class="private-person"><span class="profile-avatar partner-avatar">S</span><span><b id="privatePartner">Your person</b><small id="privateStatus">Not connected</small></span></div><button class="private-back" id="leavePrivate">← Back to planner</button></aside><main class="private-main"><header class="private-header"><div><div class="date-kicker">A QUIET PLACE FOR TWO</div><h2 id="privateTitle">Conversation</h2></div><button class="private-exit" id="lockPrivate">Lock space ×</button></header><div class="private-messages" id="privateMessages"><div class="private-empty" id="privateEmpty">Your conversation will appear here once connected.</div></div><div class="reply-preview" id="replyPreview" hidden><span id="replyLabel">Replying</span><button id="cancelReply">×</button></div><form class="private-composer" id="privateComposer"><label class="attach-button" for="imageInput" title="Attach image">＋</label><input id="imageInput" type="file" accept="image/*" hidden><textarea id="privateInput" rows="1" placeholder="Write a message…" maxlength="4000"></textarea><button type="submit">↑</button></form><div class="private-footnote">Private conversation · Still</div></main></div>
+<div class="settings-overlay" id="settingsOverlay" hidden><section class="settings-box"><button class="close-overlay" id="settingsClose">×</button><div class="date-kicker">YOUR PREFERENCES</div><h2>Settings</h2><label>Backend address<input id="backendUrl" type="url" placeholder="https://your-tunnel.trycloudflare.com"></label><label>Device passkey<input id="devicePasskey" type="password" autocomplete="current-password"></label><label>Other person's username<input id="partnerUsername" value="sneha"></label><label class="remember-line"><input type="checkbox" id="rememberPasskey" checked> Remember passkey on this device</label><button class="settings-save" id="saveSettings">Save & connect</button><p id="settingsMessage"></p><label>Change private PIN<input id="changePin" type="password" inputmode="numeric" maxlength="8" placeholder="4–8 digits"></label><button class="settings-save secondary" id="updatePin">Update PIN</button></section></div>
+<div class="toast" id="toast"></div><script src="app.js"></script></body></html>

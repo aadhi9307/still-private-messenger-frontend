@@ -47,6 +47,7 @@ function updateIdentity(username, recipient) {
   if ($("ownDeviceLabel")) $("ownDeviceLabel").textContent = ownName + " · Your device";
   if ($("ownUsernameLabel")) $("ownUsernameLabel").textContent = "@" + username + " · Connection & settings";
   if ($("conversationAvatar")) $("conversationAvatar").textContent = recipientName[0].toUpperCase();
+  if ($("sidebarRecipientAvatar")) $("sidebarRecipientAvatar").textContent = recipientName[0].toUpperCase();
   if ($("conversationTitle")) $("conversationTitle").textContent = recipientName;
   if ($("conversationHeading")) $("conversationHeading").textContent = "Conversation with " + recipientName;
   if ($("identitySummary")) $("identitySummary").textContent = "Signed in as " + ownName + " (@" + username + "). Recipient: " + recipientName + " (@" + recipient + ").";

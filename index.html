@@ -19,20 +19,20 @@
       <div class="sidebar-label">YOUR SPACE</div>
       <button class="conversation active" id="openConversation">
         <div class="avatar avatar-sage">A</div>
-        <div class="conversation-copy"><strong>Private conversation</strong><span id="conversationPreview">Your space is ready</span></div>
+        <div class="conversation-copy"><strong id="conversationTitle">Sneha</strong><span id="conversationPreview">Your private conversation</span></div>
         <span class="online-dot" id="presenceDot"></span>
       </button>
       <div class="sidebar-bottom">
-        <div class="security-note"><span class="lock-icon">⌑</span><div><strong>Private by design</strong><span>Testing mode: messages are readable by your server.</span></div></div>
-        <button class="profile-button" id="settingsOpen"><div class="avatar avatar-dark">Y</div><div><strong>Your device</strong><span>Connection & settings</span></div><span class="chevron">↗</span></button>
+        <div class="security-note"><span class="lock-icon">⌑</span><div><strong>Your private space</strong><span>Connected to your own messaging server.</span></div></div>
+        <button class="profile-button" id="settingsOpen"><div class="avatar avatar-dark" id="ownAvatar">A</div><div><strong id="ownDeviceLabel">Aadhi · Your device</strong><span id="ownUsernameLabel">@aadhi · Connection & settings</span></div><span class="chevron">↗</span></button>
       </div>
     </aside>
 
     <section class="main-panel">
       <header class="topbar">
         <div class="mobile-brand"><div class="brand-mark">s</div><strong>still</strong></div>
-        <div class="topbar-person"><div class="avatar avatar-sage">A</div><div><strong>Private conversation</strong><span><i class="status-dot" id="statusDot"></i><span id="statusText">Not connected</span></span></div></div>
-        <div class="top-actions"><span class="e2ee-pill"><span>!</span> NOT END-TO-END ENCRYPTED</span><button class="icon-button" id="settingsTop" aria-label="Connection settings">⚙</button></div>
+        <div class="topbar-person"><div class="avatar avatar-sage" id="conversationAvatar">S</div><div><strong id="conversationHeading">Conversation with Sneha</strong><span><i class="status-dot" id="statusDot"></i><span id="statusText">Not connected</span></span></div></div>
+        <div class="top-actions"><span class="e2ee-pill">PRIVATE SERVER</span><button class="icon-button" id="settingsTop" aria-label="Connection settings">⚙</button></div>
       </header>
 
       <div class="chat-content" id="chatContent">
@@ -45,12 +45,12 @@
           <div class="welcome-rule"></div>
           <div class="welcome-facts"><span>01 <b>Two accounts only</b></span><span>02 <b>HTTPS transport</b></span><span>03 <b>Your own server</b></span></div>
         </div>
-        <div class="system-message" id="systemMessage"><span class="system-lock">⌑</span><span>Connect to your private server to begin.</span></div>
+        <div class="system-message" id="systemMessage"><span class="system-lock">⌑</span><span>Your conversation will appear here.</span></div>
         <div class="messages" id="messages" aria-live="polite"></div>
       </div>
 
       <footer class="composer-wrap">
-        <div class="composer-notice"><span>!</span> <span id="composerNoticeText">Plaintext mode is active only after you connect and set a recipient.</span></div>
+        <div class="composer-notice"><span id="composerNoticeText">Your private conversation</span></div>
         <form class="composer" id="composer">
           <button class="attach-button" type="button" title="Attachments are not enabled yet" disabled>＋</button>
           <input id="messageInput" type="text" placeholder="Set recipient username in settings first…" autocomplete="off" disabled aria-label="Message">
@@ -67,15 +67,16 @@
       <div class="settings-icon">⌑</div>
       <p class="eyebrow">DEVICE CONFIGURATION</p>
       <h2 id="settingsTitle">Connect your server</h2>
-      <p class="settings-intro">Point this app to the backend running on your Samsung phone.</p>
+      <p class="settings-intro">Connect this device to your Still messaging server.</p>
+      <div class="identity-summary" id="identitySummary">Sign in with your personal device key to identify this account.</div>
       <form id="connectionForm">
         <label for="backendUrl">Backend URL</label>
         <input id="backendUrl" type="url" placeholder="https://your-tunnel.example.com" required autocomplete="url">
         <label for="apiKey">Your personal access key</label>
         <input id="apiKey" type="password" placeholder="Paste your user access key" required autocomplete="off">
-        <label for="recipientUsername">Conversation username</label>
-<input id="recipientUsername" type="text" placeholder="Username of your second device" maxlength="30" autocomplete="off">
-<p class="field-hint">Plaintext mode is enabled for testing. The server can read messages. Never use a server master secret here.</p>
+        <label for="recipientUsername">Recipient username</label>
+<input id="recipientUsername" type="text" placeholder="sneha" maxlength="30" autocomplete="off">
+<p class="field-hint">Aadhi (<strong>@aadhi</strong>) ↔ Sneha (<strong>@sneha</strong>). Enter the other person’s username. Use your personal device key.</p>
         <button class="primary-button" type="submit" id="connectButton">Connect securely <span>→</span></button>
       </form>
       <div class="connection-result" id="connectionResult" role="status">Connection has not been tested.</div>

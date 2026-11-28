@@ -24,7 +24,15 @@
 <section class="chat-content" id="chatContent">
   <div class="day-heading"><span class="day-line"></span><span id="todayLabel">A LITTLE SPACE FOR US</span><span class="day-line"></span></div>
   <section class="love-card" id="loveCard"><div class="love-sparkle">✳</div><p class="eyebrow">A LITTLE REMINDER</p><h1>In a world full of noise,<br><em>you are my favourite.</em></h1><p>One conversation. Two people. A thousand little moments.</p><button id="loveNoteButton" class="text-button" type="button">Send a little heart <span>♡</span></button></section>
-  <div class="timeline-label" id="timelineLabel">YOUR CONVERSATION</div>
+  <section class="couple-corner" aria-label="Little couple features">
+  <div class="corner-heading"><span>YOUR LITTLE RITUALS</span><span>♡</span></div>
+  <div class="ritual-grid">
+    <article class="ritual-card question-card"><div class="ritual-top"><span class="ritual-icon">✦</span><span class="ritual-tag">TODAY'S QUESTION</span></div><p id="dailyQuestion">What is one tiny moment with me that made you smile?</p><button type="button" class="ritual-action" id="newQuestion">Another question ↗</button></article>
+    <article class="ritual-card mood-card"><div class="ritual-top"><span class="ritual-icon">☁</span><span class="ritual-tag">HOW'S YOUR HEART?</span></div><p class="mood-title">Send your mood</p><div class="mood-options" id="moodOptions"><button type="button" data-mood="Soft">☁</button><button type="button" data-mood="Happy">☀</button><button type="button" data-mood="Miss you">♡</button><button type="button" data-mood="Tired">☾</button></div><small id="moodStatus">A tiny check-in, just between you two.</small></article>
+    <article class="ritual-card memory-card"><div class="ritual-top"><span class="ritual-icon">♡</span><span class="ritual-tag">MEMORY JAR</span></div><p>Keep a little moment.</p><button type="button" class="ritual-action" id="saveMemory">＋ Save a memory</button><small id="memoryCount">Your moments, kept close.</small></article>
+  </div>
+</section>
+<div class="timeline-label" id="timelineLabel">YOUR CONVERSATION</div>
   <div class="messages" id="messages" aria-live="polite"></div>
   <div class="empty-state" id="emptyState"><span>♡</span><b>Your story starts here.</b><p>Send the first message. It doesn't have to be anything special.</p></div>
 </section>
@@ -48,6 +56,7 @@
 <div class="connection-result" id="connectionResult" role="status">Your connection has not been checked yet.</div>
 <div class="settings-bottom">You can update these details any time. Clearing browser data removes locally saved settings and outgoing-message history.</div>
 </section></div>
+<div class="memory-modal" id="memoryModal" hidden><div class="memory-dialog"><button class="modal-close" id="memoryClose" aria-label="Close">×</button><span class="settings-icon">♡</span><p class="eyebrow">A MOMENT TO KEEP</p><h2>Save this little memory</h2><textarea id="memoryText" maxlength="500" placeholder="The silly thing you said, that lovely evening…"></textarea><button class="primary-button" id="memorySaveConfirm">Keep this memory ♡</button><div class="memory-list" id="memoryList"></div></div></div>
 <div class="toast" id="toast" role="status"></div>
 <script src="app.js"></script>
 </body></html>

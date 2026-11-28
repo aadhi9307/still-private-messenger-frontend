@@ -23,7 +23,7 @@
         <span class="online-dot" id="presenceDot"></span>
       </button>
       <div class="sidebar-bottom">
-        <div class="security-note"><span class="lock-icon">⌑</span><div><strong>Private by design</strong><span>Messages are intended to be encrypted on your device.</span></div></div>
+        <div class="security-note"><span class="lock-icon">⌑</span><div><strong>Private by design</strong><span>Testing mode: messages are readable by your server.</span></div></div>
         <button class="profile-button" id="settingsOpen"><div class="avatar avatar-dark">Y</div><div><strong>Your device</strong><span>Connection & settings</span></div><span class="chevron">↗</span></button>
       </div>
     </aside>
@@ -32,7 +32,7 @@
       <header class="topbar">
         <div class="mobile-brand"><div class="brand-mark">s</div><strong>still</strong></div>
         <div class="topbar-person"><div class="avatar avatar-sage">A</div><div><strong>Private conversation</strong><span><i class="status-dot" id="statusDot"></i><span id="statusText">Not connected</span></span></div></div>
-        <div class="top-actions"><span class="e2ee-pill"><span>⌑</span> END-TO-END ENCRYPTED</span><button class="icon-button" id="settingsTop" aria-label="Connection settings">⚙</button></div>
+        <div class="top-actions"><span class="e2ee-pill"><span>!</span> NOT END-TO-END ENCRYPTED</span><button class="icon-button" id="settingsTop" aria-label="Connection settings">⚙</button></div>
       </header>
 
       <div class="chat-content" id="chatContent">
@@ -50,10 +50,10 @@
       </div>
 
       <footer class="composer-wrap">
-        <div class="composer-notice"><span>⌑</span> Messages will only be enabled after the encryption module is configured.</div>
+        <div class="composer-notice"><span>!</span> <span id="composerNoticeText">Plaintext mode is active only after you connect and set a recipient.</span></div>
         <form class="composer" id="composer">
           <button class="attach-button" type="button" title="Attachments are not enabled yet" disabled>＋</button>
-          <input id="messageInput" type="text" placeholder="Write a message…" autocomplete="off" disabled aria-label="Message">
+          <input id="messageInput" type="text" placeholder="Set recipient username in settings first…" autocomplete="off" disabled aria-label="Message">
           <button class="send-button" type="submit" disabled aria-label="Send message">↑</button>
         </form>
         <div class="composer-foot"><span>PRIVATE BY DESIGN</span><span>YOUR SERVER · YOUR DEVICES</span></div>
@@ -73,7 +73,9 @@
         <input id="backendUrl" type="url" placeholder="https://your-tunnel.example.com" required autocomplete="url">
         <label for="apiKey">Your personal access key</label>
         <input id="apiKey" type="password" placeholder="Paste your user access key" required autocomplete="off">
-        <p class="field-hint">Use a separate, revocable key for this user/device. Never use a server master secret here.</p>
+        <label for="recipientUsername">Conversation username</label>
+<input id="recipientUsername" type="text" placeholder="Username of your second device" maxlength="30" autocomplete="off">
+<p class="field-hint">Plaintext mode is enabled for testing. The server can read messages. Never use a server master secret here.</p>
         <button class="primary-button" type="submit" id="connectButton">Connect securely <span>→</span></button>
       </form>
       <div class="connection-result" id="connectionResult" role="status">Connection has not been tested.</div>
